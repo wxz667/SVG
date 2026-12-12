@@ -39,7 +39,11 @@ npm run compile
 
 ![SVG 文件标记与大纲](docs/images/vscode-svg-demo.png)
 
-大纲点击定位已由用户手动确认；该截图中光标位于 `g#flow` 所在行，但未明确显示点击大纲节点的过程。若需要更直观的定位证据，可补充选中 `rect#start` 且光标位于第 3 行的截图。
+大纲点击定位由用户手动确认。以下两张配套截图分别显示选中的 `rect#start` 节点和编辑器中对应的第 3 行：
+
+![大纲中选中的 rect 节点](docs/images/outline-selection.png)
+
+![定位到 SVG 源码第 3 行](docs/images/outline-source.png)
 
 ## 设计
 
