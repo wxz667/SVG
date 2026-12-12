@@ -2,7 +2,19 @@
 
 VSCode 扩展：Explorer 为普通 SVG 文件显示 `[]`，原生大纲显示 SVG 元素层级；文件名和文件内容均不修改。
 
-## 运行
+## 安装 VSIX
+
+在 VSCode 扩展面板右上角点击 `…`，选择“从 VSIX 安装…”，选中 `svg-outline-badge-0.1.0.vsix`；如有提示，重载窗口。打开 SVG 时请使用文本编辑器。安装包为本地构建产物，不随源码提交；从源码生成：
+
+```sh
+npm ci
+npm run compile
+npx --yes @vscode/vsce package --out svg-outline-badge-0.1.0.vsix
+```
+
+已在独立的 VSCode 扩展目录测试安装成功；界面效果需在实际使用窗口中验收。
+
+## 源码开发运行
 
 要求 Node.js 及 VSCode 1.90 或更新版本。
 
