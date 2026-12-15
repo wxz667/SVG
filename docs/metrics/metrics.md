@@ -7,8 +7,8 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 内核 kernel | 35 | 47 | 1084 | 1182 | +98 | 419 | 474 | +55 |
 | 装配 assembly | 1 | 4 | 29 | 186 | +157 | 13 | 114 | +101 |
-| 插件 plugins | 0 | 17 | 0 | 411 | +411 | 0 | 167 | +167 |
-| **合计** | 36 | 68 | 1113 | 1779 | +666 | 432 | 755 | +323 |
+| 插件 plugins | 0 | 17 | 0 | 414 | +414 | 0 | 167 | +167 |
+| **合计** | 36 | 68 | 1113 | 1782 | +669 | 432 | 755 | +323 |
 
 ## HEAD 文件清单与职责
 
@@ -67,9 +67,9 @@
 | `src/cli/Token.ts` | kernel | 分词结果 | 3 | 1 | 1 | 1 |
 | `src/plugins/builtin-commands/BuiltinCommands.ts` | plugins | 19 条基础命令的注册 | 82 | 37 | 21 | 9 |
 | `src/plugins/builtin-shapes/BuiltinShapes.ts` | plugins | 六种内置图形注册 | 63 | 16 | 12 | 3 |
-| `src/plugins/tree-star/ModifiedStar.ts` | plugins | modified-star 树标签 | 40 | 18 | 6 | 12 |
+| `src/plugins/tree-star/ModifiedStar.ts` | plugins | modified-star 树标签 | 47 | 22 | 10 | 13 |
 | `src/plugins/shape-box/Box.ts` | plugins | 复合容器不变量与框体/标题公开方法 | 35 | 19 | 12 | 4 |
-| `src/plugins/shape-box/BoxAttributes.ts` | plugins | box 的 fill/label 语义 | 34 | 19 | 8 | 4 |
+| `src/plugins/shape-box/BoxAttributes.ts` | plugins | box 的 fill/label 语义 | 30 | 15 | 7 | 4 |
 | `src/plugins/shape-box/BoxProvider.ts` | plugins | box 创建与读回 | 28 | 8 | 4 | 3 |
 | `src/plugins/stats/StatsCommand.ts` | plugins | stats 命令插件 | 24 | 11 | 3 | 6 |
 | `src/plugins/builtin-shapes/BuiltinShapeProvider.ts` | plugins | 内置图形创建与读回 | 20 | 12 | 4 | 9 |
@@ -122,11 +122,11 @@
 | `src/plugins/dir/DirectoryAccess.ts` | — | 4 | +4 | — | 0 | +0 |
 | `src/plugins/dir/NodeDirectory.ts` | — | 8 | +8 | — | 3 | +3 |
 | `src/plugins/shape-box/Box.ts` | — | 35 | +35 | — | 19 | +19 |
-| `src/plugins/shape-box/BoxAttributes.ts` | — | 34 | +34 | — | 19 | +19 |
+| `src/plugins/shape-box/BoxAttributes.ts` | — | 30 | +30 | — | 15 | +15 |
 | `src/plugins/shape-box/BoxPlugin.ts` | — | 14 | +14 | — | 1 | +1 |
 | `src/plugins/shape-box/BoxProvider.ts` | — | 28 | +28 | — | 8 | +8 |
 | `src/plugins/shape-box/BoxTypeLabel.ts` | — | 14 | +14 | — | 4 | +4 |
 | `src/plugins/stats/StatsCommand.ts` | — | 24 | +24 | — | 11 | +11 |
 | `src/plugins/stats/StatsPlugin.ts` | — | 6 | +6 | — | 1 | +1 |
-| `src/plugins/tree-star/ModifiedStar.ts` | — | 40 | +40 | — | 18 | +18 |
+| `src/plugins/tree-star/ModifiedStar.ts` | — | 47 | +47 | — | 22 | +22 |
 | `src/plugins/tree-star/TreeStarPlugin.ts` | — | 6 | +6 | — | 1 | +1 |
