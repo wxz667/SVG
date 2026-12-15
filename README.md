@@ -49,7 +49,7 @@ npm test
 
 ## Phase 2 报告与演示
 
-[预提交综合报告](doc/submission-report.md) 包含 VSCode 方案、CLI 架构与设计决策、dsh 需求提案及智能体协作经验；各部分的真实交付状态在报告开头列明。
+[第二部分：SVG CLI 插件式重构报告](doc/submission-report.md) 说明个人工作、设计决策、模块划分、依赖关系、设计模式和验证效果。
 
 CLI 四个扩展点的集成说明见 [p2 集成记录](doc/p2-integration.md)。运行全部插件：
 
