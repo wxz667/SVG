@@ -1,7 +1,7 @@
 # 第二部分：SVG CLI 插件式重构报告
 
-项目仓库：[wxz667/SVG](https://github.com/wxz667/SVG)  
-验证版本：[p2 标签](https://github.com/wxz667/SVG/tree/p2)  
+项目仓库：[wxz667/SVG](https://github.com/wxz667/SVG)
+验证版本：[p2 标签](https://github.com/wxz667/SVG/tree/p2)
 报告整理日期：2026 年 12 月 15 日
 
 ## 报告范围与个人工作
