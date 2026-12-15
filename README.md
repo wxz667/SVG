@@ -11,7 +11,7 @@
 - 实现重复 ID、循环嵌套、非法数值检查及画布操作的历史屏障。
 - 接入终端交互、脚本回放、结构树和属性显示，以及 SVG 保存、读取与缺失 ID 自动补全。
 - 支持示例中的嵌套平移、等比缩放和文字显示属性，修正深层分组操作的重复复制问题。
-- TypeScript 严格模式编译通过，71 项自动化测试全部通过。
+- TypeScript 严格模式编译通过，CLI 集成版本 119 项自动化测试全部通过。
 
 ## 使用
 
@@ -46,3 +46,13 @@ npm test
 架构方案与开发记录见 [doc/README.md](doc/README.md)。
 
 生成的示例见 [examples/flowchart.svg](examples/flowchart.svg)。
+
+## Phase 2 报告与演示
+
+[预提交综合报告](doc/submission-report.md) 包含 VSCode 方案、CLI 架构与设计决策、dsh 需求提案及智能体协作经验；各部分的真实交付状态在报告开头列明。
+
+CLI 四个扩展点的集成说明见 [p2 集成记录](doc/p2-integration.md)。运行全部插件：
+
+```sh
+npm run cli -- --config plugins.all.config.json
+```
