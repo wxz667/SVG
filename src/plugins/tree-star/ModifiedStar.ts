@@ -1,6 +1,6 @@
 import { ROOT_LINE_KEY, TreeDecorator } from '../../application/TreeDecorator.js';
 import { TreeOverview } from '../../application/TreeOverview.js';
-import { Shape } from '../../model/Shape.js';
+import { TreeLine } from '../../application/TreeLine.js';
 
 /**
  * Marks lines whose content changed since the last init/read/save. The baseline is instance
@@ -13,6 +13,7 @@ export class ModifiedStar implements TreeDecorator {
   readonly order = 10;
   private baseline = new Map<string, string>();
   private rebased = false;
+  private rootSignature = '';
 
   decorate(overview: TreeOverview): ReadonlyMap<string, string> {
     if (!this.rebased) this.reset(overview);
@@ -20,9 +21,9 @@ export class ModifiedStar implements TreeDecorator {
     const parents = new Map(overview.lines.map(line => [line.key, line.parentKey]));
     for (const line of overview.lines) {
       const before = this.baseline.get(line.key);
-      dirty.set(line.key, before === undefined || before !== ModifiedStar.signature(line.shape));
+      dirty.set(line.key, before === undefined || before !== ModifiedStar.signature(line));
     }
-    let rootDirty = this.baseline.size !== overview.lines.length
+    let rootDirty = this.rootSignature !== ModifiedStar.rootSignature(overview) || this.baseline.size !== overview.lines.length
       || !overview.lines.every(line => this.baseline.has(line.key));
     for (const [key, changed] of dirty) {
       if (!changed) continue;
@@ -40,11 +41,18 @@ export class ModifiedStar implements TreeDecorator {
   }
 
   reset(overview: TreeOverview): void {
-    this.baseline = new Map(overview.lines.map(line => [line.key, ModifiedStar.signature(line.shape)]));
+    this.baseline = new Map(overview.lines.map(line => [line.key, ModifiedStar.signature(line)]));
+    this.rootSignature = ModifiedStar.rootSignature(overview);
     this.rebased = true;
   }
 
-  private static signature(shape: Shape | undefined): string {
-    return shape ? JSON.stringify([shape.attributes(), shape.text]) : '';
+  private static signature(line: TreeLine): string {
+    const shape = line.shape;
+    return JSON.stringify([line.parentKey, shape?.attributes(), shape?.text, shape?.children().map(child => child.id)]);
+  }
+
+  private static rootSignature(overview: TreeOverview): string {
+    return JSON.stringify([overview.width, overview.height,
+      overview.lines.filter(line => line.parentKey === ROOT_LINE_KEY).map(line => line.key)]);
   }
 }

@@ -210,3 +210,21 @@ test('code assembly and the all-plugins config produce byte identical sessions',
   assert.match(out,/rect#n2-rect x=240 y=100 w=160 h=60 fill=#f5a623/);
   assert.match(out,/text#n2-label \(260,135\) "处理数据"/);
 });
+
+test('dirty detects reparenting, sibling order and deletion, and undo restores baseline',()=>{
+  const s=world();s.editor.addDecorator(new ModifiedStar());s.session.run('init');
+  for(const line of ['create g a','create g b','create rect r 0 0 1 1 in a','create circle c 0 0 1'])s.session.run(line);
+  s.session.run('save baseline.svg');
+  for(const command of ['addto b r','front a','delete r']){
+    assert.doesNotMatch(s.session.run(command),/^error:/);
+    assert.match(s.session.run('tree'),/\*/,'structural edit must be dirty: '+command);
+    if(command==='delete r')assert.match(s.session.run('tree'),/g#a \*/);
+    s.session.run('undo');assert.doesNotMatch(s.session.run('tree'),/\*/,'undo must restore structure: '+command);
+  }
+});
+
+test('box label handler preserves literal quote characters already decoded by tokenizer',async()=>{
+  const s=world();await s.loader.activate(boxPlugin,BOX_MANIFEST);s.session.run('init');s.session.run('create box n 0 0 10 10 "old"');
+  const value='"quoted"';const result=s.session.run('set n label '+JSON.stringify(value));
+  assert.doesNotMatch(result,/^error:/);assert.equal(s.editor.snapshot().find('n-label').text,value);
+});

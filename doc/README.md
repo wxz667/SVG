@@ -412,3 +412,7 @@ node docs/metrics/collect.mjs final HEAD --stdout
 装配处 1→4 文件、29→186 行；插件 0→17 文件、0→411 行；合计 1113→1779 行、复杂度 432→755。
 内核行数增加主要来自两个扩展点接口与 `AttributeRuntime`/`DocumentView` 的实现，
 而不是按名字枚举；逐文件增量见 `docs/metrics/metrics.md`。
+
+## p2 CLI 集成验收记录
+
+见 [p2 集成记录](p2-integration.md)。四个扩展点已集成，原阶段记录中的“尚未接入属性/标签”描述保留作过程记录，当前状态以此记录和 extension-points.md 为准。

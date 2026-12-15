@@ -1,0 +1,87 @@
+svg-editor 0.1 — type 'help' for commands
+canvas 800x600 created
+box#n1 created
+box#n2 created
+g#flowchart created with 2 children
+line#arrow1 created in g#flowchart
+svg (800x600) *
+└── g#flowchart *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect x=120 y=100 w=160 h=60 fill=#4a90d9 *
+    │   └── text#n1-label (140,135) "开始" *
+    ├── g#n2 (box) *
+    │   ├── rect#n2-rect x=520 y=100 w=160 h=60 fill=#4a90d9 *
+    │   └── text#n2-label (540,135) "处理数据" *
+    └── line#arrow1 (280,130) -> (520,130) *
+saved to flowchart-box.svg (8 elements)
+box#n1 updated: label="开始处理"
+box#n2 updated: fill="#f5a623"
+box#n2 updated: label="处理数据 v2"
+svg (800x600) *
+└── g#flowchart *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect x=120 y=100 w=160 h=60 fill=#4a90d9
+    │   └── text#n1-label (140,135) "开始处理" *
+    ├── g#n2 (box) *
+    │   ├── rect#n2-rect x=520 y=100 w=160 h=60 fill=#f5a623 *
+    │   └── text#n2-label (540,135) "处理数据 v2" *
+    └── line#arrow1 (280,130) -> (520,130)
+undone: box#n2 updated: label="处理数据 v2"
+undone: box#n2 updated: fill="#f5a623"
+svg (800x600) *
+└── g#flowchart *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect x=120 y=100 w=160 h=60 fill=#4a90d9
+    │   └── text#n1-label (140,135) "开始处理" *
+    ├── g#n2 (box)
+    │   ├── rect#n2-rect x=520 y=100 w=160 h=60 fill=#4a90d9
+    │   └── text#n2-label (540,135) "处理数据"
+    └── line#arrow1 (280,130) -> (520,130)
+redone: box#n2 updated: fill="#f5a623"
+redone: box#n2 updated: label="处理数据 v2"
+svg (800x600) *
+└── g#flowchart *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect x=120 y=100 w=160 h=60 fill=#4a90d9
+    │   └── text#n1-label (140,135) "开始处理" *
+    ├── g#n2 (box) *
+    │   ├── rect#n2-rect x=520 y=100 w=160 h=60 fill=#f5a623 *
+    │   └── text#n2-label (540,135) "处理数据 v2" *
+    └── line#arrow1 (280,130) -> (520,130)
+box#n2  parent=g#flowchart
+  data-kind=box
+  fill=#f5a623
+  label="处理数据 v2"
+rect: 2  text: 2  line: 1  (total 5, containers 3)
+[FILE]  flowchart-box.svg
+init [w] [h]
+read <file.svg>
+save [file.svg]
+canvas [w] [h]
+create <type> <id> [params...] [in <containerId>]
+delete <id>
+move <id> <dx> <dy>
+scale <id> <factor>
+set <id> <attr> <value>
+group <newGid> <id1> <id2>...
+ungroup <gid>
+addto <gid> <id>
+front <id>
+back <id>
+tree [id]
+show <id>
+undo
+redo
+help
+stats
+dir
+
+create rect <id> <x> <y> <w> <h> [fill]
+create circle <id> <cx> <cy> <r> [fill]
+create ellipse <id> <cx> <cy> <rx> <ry> [fill]
+create line <id> <x1> <y1> <x2> <y2> [stroke]
+create text <id> <x> <y> "content"
+create g <id>
+All create commands accept an optional trailing in <containerId>.
+Lines beginning with # are comments. Use double quotes for spaces.
+save without a path uses the file last read. End input to exit.

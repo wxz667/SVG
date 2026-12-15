@@ -22,7 +22,7 @@ export class BoxAttributes implements AttributeHandler {
 
   apply(target: AttributeTarget, attribute: string, value: string): void {
     if (attribute === 'fill') { target.apply('fill', value, target.id + '-rect'); return; }
-    if (attribute === 'label') { target.apply('text', BoxAttributes.text(value), target.id + '-label'); return; }
+    if (attribute === 'label') { target.apply('text', value, target.id + '-label'); return; }
     throw new Error(`box ${target.id}: '${attribute}' is structural, use move/scale or edit ${target.id}-rect`);
   }
 
@@ -42,9 +42,4 @@ export class BoxAttributes implements AttributeHandler {
       && target.children.some(child => child.id === target.id + '-label');
   }
 
-  /** The kernel has already normalized a trailing block; quotes are an opt-in convention. */
-  private static text(value: string): string {
-    const trimmed = value.trim();
-    return trimmed.length > 1 && trimmed.startsWith('"') && trimmed.endsWith('"') ? trimmed.slice(1, -1) : value;
-  }
 }
