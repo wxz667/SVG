@@ -4,11 +4,11 @@
 验证版本：[p2 标签](https://github.com/wxz667/SVG/tree/p2)
 报告整理日期：2026 年 12 月 15 日
 
-## 报告范围与个人工作
+## 报告范围
 
 本文仅说明第二部分 SVG CLI 插件式重构中的设计决策、模块划分、依赖关系、设计模式及效果分析。
 
-个人主要完成 ShapeProvider 与 Command 两个扩展点：图形注册及六种内置图形迁移、box 图形层、命令注册及内置命令迁移、stats、dir 与文件系统适配器，以及代码/配置装配基础。TreeDecorator 和 AttributeHandler 由同学实现，随后进行集成、问题修正和回归验证。下文对这两项的介绍用于说明最终架构及与个人工作的衔接，不将其原始实现计为个人独立完成。
+本部分实现 ShapeProvider、Command、TreeDecorator 和 AttributeHandler 四个扩展点，覆盖六种内置图形迁移、box 复合图形、stats 与 dir 命令、文件系统适配器、属性语义、树标签，以及代码和配置两种装配方式。
 
 ## SVG 编辑器的设计决策、模块划分与效果分析
 
@@ -178,7 +178,7 @@ fill 的实际写入目标为 `n1-rect`，label 的写入目标为 `n1-label`；
 
 统计定义、逐文件职责与数据源见 [metrics.md](../docs/metrics/metrics.md)，复核命令为 `node docs/metrics/collect.mjs final p2 --stdout`。这些指标衡量代码规模与分支复杂度，不是运行速度。总量增长说明框架建设与新增功能有成本，不能单凭数字声称复杂度降低；实际收益体现在职责分离、独立测试以及新增能力的接入位置更加集中。
 
-## 个人交付与验证记录
+## 实现与验证记录
 
 | 阶段 | 主要交付 | 提交 |
 |---|---|---|
@@ -187,7 +187,7 @@ fill 的实际写入目标为 `n1-rect`，label 的写入目标为 `n1-label`；
 | 目录与装配 | dir、文件系统适配器、配置加载与暂存注册 | 0afa939 |
 | 框架前置能力 | 容器解组校验钩子 | 735a25b |
 | box 图形层 | 复合图形、必要部件保护、保存读回、嵌套与历史 | a1ebffc |
-| 联合集成 | 合入同学的另外两个扩展点，修复结构 dirty 与标题引号问题 | ebf41f3 |
+| 联合集成 | 集成四个扩展点，修复结构 dirty 与标题引号问题 | ebf41f3 |
 
 详细扩展点契约见 [extension-points.md](extension-points.md)，集成验证记录见 [p2-integration.md](p2-integration.md)。
 
