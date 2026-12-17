@@ -1,0 +1,34 @@
+{
+  "name": "svg-outline-badge",
+  "displayName": "SVG Outline and Badge",
+  "version": "0.1.0",
+  "publisher": "lab2-team",
+  "private": true,
+  "description": "SVG Explorer badge and native hierarchical outline",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.svg",
+    "onLanguage:svg",
+    "onLanguage:xml"
+  ],
+  "scripts": {
+    "compile": "tsc -p .",
+    "check": "tsc --noEmit",
+    "test": "npm run compile && node --test out/test/*.test.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nianyucatfish/vscode-svg-helper.git"
+  }
+}
