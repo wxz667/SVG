@@ -17,7 +17,7 @@
   "scripts": {
     "compile": "tsc -p .",
     "check": "tsc --noEmit",
-    "test": "npm run compile && node --test out/test/*.test.js"
+    "test": "npm run compile && node --test out/test/parser.test.js"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.9.12"
@@ -29,6 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nianyucatfish/vscode-svg-helper.git"
+    "url": "https://github.com/wxz667/SVG.git",
+    "directory": "vscode-extension"
   }
 }

@@ -416,3 +416,7 @@ node docs/metrics/collect.mjs final HEAD --stdout
 ## p2 CLI 集成验收记录
 
 见 [p2 集成记录](p2-integration.md)。四个扩展点已集成，原阶段记录中的“尚未接入属性/标签”描述保留作过程记录，当前状态以此记录和 extension-points.md 为准。
+
+## 第一部分：VSCode 扩展统一交付入口
+
+VSCode 文件标记、大纲定位、安装启动步骤、设计模式和 Phase 1 复用分析见 [vscode-extension/README.md](../vscode-extension/README.md)。原始运行截图保存在 [vscode-extension/docs/images/](../vscode-extension/docs/images/)。导入来源、作者保留与本仓库验证情况见 [vscode-integration.md](vscode-integration.md)。CLI 专项报告仍单独保留。

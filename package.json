@@ -7,8 +7,13 @@
   "scripts": {
     "cli": "npm run build --silent && node dist/cli/Main.js",
     "build": "tsc -p tsconfig.json && node scripts/copy-plugin-manifests.mjs",
-    "test": "npm run build && node --test",
-    "check": "npm test"
+    "test": "npm run test:cli",
+    "check": "npm test",
+    "test:cli": "npm run build && node --test tests",
+    "test:vscode": "npm --prefix vscode-extension test",
+    "check:vscode": "npm --prefix vscode-extension run check",
+    "build:vscode": "npm --prefix vscode-extension run compile",
+    "test:all": "npm run test:cli && npm run test:vscode"
   },
   "devDependencies": {
     "@types/node": "22.10.2",

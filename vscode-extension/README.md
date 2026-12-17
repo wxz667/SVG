@@ -1,4 +1,4 @@
-# Lab2 第一部分 · VSCode SVG 扩展交付报告
+# Lab1 Phase 2 第一部分 · VSCode SVG 扩展交付报告
 
 本项目实现 SVG 文件标记与源码大纲。扩展在资源管理器中为 SVG 文件显示 `[]`，保留文件名与内容。在文本编辑器中打开 SVG 后，原生大纲展示元素层级，并支持定位到源码。
 
@@ -12,7 +12,7 @@
   npx --yes @vscode/vsce package --out svg-outline-badge-0.1.0.vsix
   ```
 
-- **源码运行**　在 VSCode 1.90 或更新版本中打开仓库目录，执行 `npm ci` 和 `npm run compile`。在“运行和调试”面板选择“运行 SVG 扩展”，启动扩展开发宿主。
+- **源码运行**　在 VSCode 1.90 或更新版本中打开本仓库的 `vscode-extension/` 目录，执行 `npm ci` 和 `npm run compile`。在“运行和调试”面板选择“运行 SVG 扩展”，启动扩展开发宿主。
 - **查看效果**　打开 [示例目录](examples)，在资源管理器查看标记，然后以文本编辑器打开 [example.svg](examples/example.svg)，展开“大纲”并点击节点。
 
 ## 实现设计
@@ -32,9 +32,9 @@ VSCode 宿主管理扩展生命周期、资源管理器、大纲视图和编辑�
 
 | 模块 | 评估 |
 | --- | --- |
-| SVG 解析 | 沿用 `@xmldom/xmldom`。Phase 1 的 `SvgCodec` 服务于 CLI 导入，包含补 ID、图形类型检查和几何归一化。扩展需要保留原始标签、可选 ID 和源码位置，因此使用独立的 `SvgOutlineParser`。 |
-| 领域模型 | Phase 1 的 `Drawing` 和 `Shape` 面向图形编辑、唯一 ID 和几何操作。大纲仅需要名称、源码范围和子节点，采用更小的节点结构。 |
-| 树遍历 | 复用深度优先递归的思路。Phase 1 的 `Group.lines()` 遍历领域对象并输出带缩进的终端文本。扩展遍历 XML 元素并保留结构，最终生成 VSCode 需要的嵌套符号，因此无需引入文本渲染代码。 |
+| SVG 解析 | 本扩展独立使用 `@xmldom/xmldom`；本仓库 CLI 使用 `saxes`。Phase 1 的 `SvgCodec` 服务于 CLI 导入，包含补 ID、图形类型检查和几何归一化。扩展需要保留原始标签、可选 ID 和源码位置，因此使用独立的 `SvgOutlineParser`。 |
+| 领域模型 | 本仓库的 `Canvas` 和 `Shape` 面向图形编辑、唯一 ID 和几何操作。大纲仅需要名称、源码范围和子节点，采用更小的节点结构。 |
+| 树遍历 | 复用深度优先递归的思路。本仓库 `DocumentView.tree()` 和 `branches()` 遍历领域对象并输出带缩进的终端文本。扩展遍历 XML 元素并保留结构，最终生成 VSCode 需要的嵌套符号，因此无需引入文本渲染代码。 |
 
 ## 验收与运行效果
 
@@ -49,3 +49,7 @@ VSCode 宿主管理扩展生命周期、资源管理器、大纲视图和编辑�
 ![在大纲中选中 rect#start](docs/images/outline-selection.png)
 
 ![定位到源码第 3 行](docs/images/outline-source.png)
+
+## 合入来源
+
+本目录来自 [nianyucatfish/vscode-svg-helper](https://github.com/nianyucatfish/vscode-svg-helper)，导入版本为 `16d709dc2a83e63023f399d766153681250df24b`。通过 Git subtree 保留原始历史与作者；本仓库的适配只在 wxz667/SVG 中进行，未向源仓库提交改动。

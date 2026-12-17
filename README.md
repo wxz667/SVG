@@ -56,3 +56,19 @@ CLI 四个扩展点的集成说明见 [p2 集成记录](doc/p2-integration.md)�
 ```sh
 npm run cli -- --config plugins.all.config.json
 ```
+
+## 第一部分：VSCode SVG 扩展
+
+源码、示例和截图位于 [vscode-extension/](vscode-extension/)，设计模式与复用分析见 [扩展报告](vscode-extension/README.md)，合入记录见 [集成说明](doc/vscode-integration.md)。
+
+从仓库根目录安装并验证两部分：
+
+```sh
+npm ci
+npm ci --prefix vscode-extension
+npm run test:all
+```
+
+在 VSCode 中单独打开 `vscode-extension/`，执行 `npm run compile` 后按 F5，选择“运行 SVG 扩展”。如从根目录运行，可先执行 `npm run build:vscode`，再用 `code vscode-extension` 打开扩展目录。
+
+第一部分保留独立依赖、CommonJS 编译输出和调试配置；第二部分的 CLI 使用根目录配置。二者的测试分别运行，VSCode 源码不计入 CLI 的历史指标。
