@@ -424,3 +424,9 @@ node docs/metrics/collect.mjs final p2 --stdout
 第二部分：带全部插件启动 → init 前 dir → 创建两个 box → tree/stats → save → set fill/label → undo 两次 → redo 两次 → 禁用插件读回降级 → 运行双装配验证脚本。
 
 最后展示两组测试通过，以及仓库中的报告和扩展点清单。
+
+## 7. 补充说明：未完成的对比计划
+
+演示时简要说明：
+
+> 我们原本还计划对 GEM 和 Tuocan 做一个对比，但由于适配问题没能跑通，因此没有完成这部分对比实验。
