@@ -420,3 +420,6 @@ node docs/metrics/collect.mjs final HEAD --stdout
 ## 第一部分：VSCode 扩展统一交付入口
 
 VSCode 文件标记、大纲定位、安装启动步骤、设计模式和 Phase 1 复用分析见 [vscode-extension/README.md](../vscode-extension/README.md)。原始运行截图保存在 [vscode-extension/docs/images/](../vscode-extension/docs/images/)。导入来源、作者保留与本仓库验证情况见 [vscode-integration.md](vscode-integration.md)。CLI 专项报告仍单独保留。
+
+[第一、第二部分现场演示手册](demo-guide.md)：从启动扩展到 CLI 双装配验证的完整操作步骤。
+

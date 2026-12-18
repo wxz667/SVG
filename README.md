@@ -72,3 +72,8 @@ npm run test:all
 在 VSCode 中单独打开 `vscode-extension/`，执行 `npm run compile` 后按 F5，选择“运行 SVG 扩展”。如从根目录运行，可先执行 `npm run build:vscode`，再用 `code vscode-extension` 打开扩展目录。
 
 第一部分保留独立依赖、CommonJS 编译输出和调试配置；第二部分的 CLI 使用根目录配置。二者的测试分别运行，VSCode 源码不计入 CLI 的历史指标。
+
+## 现场演示
+
+[第一、第二部分现场演示手册](doc/demo-guide.md)：包含准备命令、逐步操作、预期结果、源码讲解点和常见问题。
+
